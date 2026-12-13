@@ -1,0 +1,94 @@
+# scripts\build.ps1 -Work work, Dec 12 2026, Windows 11 host (local checkout path shown as <repo>)
+powershell.exe :     Updating crates.io index
+At line:3 char:24
++ ... e-Command { & powershell -NoProfile -ExecutionPolicy Bypass -File scr ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (    Updating crates.io index:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+     Locking 48 packages to latest compatible versions
+      Adding parking_lot v0.12.5 (available: v0.13.0, requires Rust 1.95)
+      Adding rand v0.9.5 (available: v0.10.5)
+      Adding sysctl v0.4.6 (available: v0.7.1)
+      Adding wasip2 v1.0.4+wasi-0.2.12 (requires Rust 1.87.0)
+src\new\mod.rs: 4
+src\new\nto\net\if_.rs: 2
+src\unix\linux_like\linux_l4re_shared.rs: 4
+src\unix\mod.rs: 25
+src\unix\nto\mod.rs: 33
+src\unix\nto\neutrino.rs: 89
+rewrote 157 target_os predicates
+     Locking 1 package to latest compatible version
+      Adding libc v0.2.191 (<repo>\work\libc-qnx8)
+   Compiling autocfg v1.5.1
+   Compiling memoffset v0.9.1
+   Compiling libc v0.2.191 (<repo>\work\libc-qnx8)
+   Compiling cfg_aliases v0.2.2
+   Compiling nix v0.32.0 (<repo>\work\nix)
+   Compiling bitflags v2.13.2
+   Compiling pin-project-lite v0.2.19
+   Compiling cfg-if v1.0.5
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.32s
+   Compiling libc v0.2.191 (<repo>\work\libc-qnx8)
+   Compiling memoffset v0.9.1
+   Compiling nix v0.32.0 (<repo>\work\nix)
+   Compiling cfg-if v1.0.5
+   Compiling bitflags v2.13.2
+   Compiling pin-project-lite v0.2.19
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.61s
+   Compiling zerocopy v0.8.66
+   Compiling getrandom v0.3.4
+   Compiling parking_lot_core v0.9.12
+   Compiling rustix v1.1.6
+   Compiling bitflags v2.13.2
+   Compiling getrandom v0.4.4
+   Compiling rand_core v0.9.5
+   Compiling ppv-lite86 v0.2.21
+   Compiling errno v0.3.15
+   Compiling scopeguard v1.2.0
+   Compiling smallvec v1.16.6
+   Compiling lock_api v0.4.14
+   Compiling rand_chacha v0.9.0
+   Compiling fastrand v2.5.0
+   Compiling once_cell v1.21.4
+   Compiling nix v0.32.0 (<repo>\work\nix)
+   Compiling tempfile v3.27.0
+   Compiling rand v0.9.5
+   Compiling parking_lot v0.12.5
+   Compiling semver v1.0.28
+   Compiling assert-impl v0.1.3
+warning: unused macro definition: `execve_test_factory`
+   --> test\test_unistd.rs:346:14
+    |
+346 | macro_rules! execve_test_factory (
+    |              ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_macros)]` on by default
+
+warning: unused macro definition: `require_acct`
+   --> test\test_unistd.rs:636:22
+    |
+636 |         macro_rules! require_acct{
+    |                      ^^^^^^^^^^^^
+
+warning: comparison is useless due to type limits
+  --> test\sys\test_stat.rs:89:13
+   |
+89 |     assert!(stats.st_blocks >= 0);
+   |             ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_comparisons)]` on by default
+
+warning: `nix` (test "test") generated 3 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.11s
+  Executable unittests src\lib.rs (<repo>\work\targ
+et\x86_64-pc-nto-qnx800\debug\deps\nix-e7b9a7c93a972c8e)
+  Executable test\test.rs (<repo>\work\target\x86_6
+4-pc-nto-qnx800\debug\deps\test-25bf13016fe33aa9)
+  Executable test\sys\test_aio_drop.rs (<repo>\work
+\target\x86_64-pc-nto-qnx800\debug\deps\test_aio_drop-5dc5a326bd52632c)
+  Executable test\test_clearenv.rs (<repo>\work\tar
+get\x86_64-pc-nto-qnx800\debug\deps\test_clearenv-255a97f0ef7864e7)
+  Executable test\sys\test_prctl.rs (<repo>\work\ta
+rget\x86_64-pc-nto-qnx800\debug\deps\test_prctl-88d169d3077e6a47)
+OK: nix builds for both QNX 8.0 targets; x86_64 test binaries are in <repo>\work\target\x86_64-pc-nto-qnx800\debug\deps

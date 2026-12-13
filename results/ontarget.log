@@ -1,0 +1,247 @@
+@@VM QNX noname 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64
+@@HOST Linux 6.18.33.2-microsoft-standard-WSL2, idle limit 60s, --test-threads=1
+@@BEGIN nix attempt=0
+
+running 11 tests
+test sys::socket::addr::tests::sockaddr_in6::display ... ok
+test sys::socket::addr::tests::sockaddr_in6::ip ... ok
+test sys::socket::addr::tests::sockaddr_in6::size ... ok
+test sys::socket::addr::tests::sockaddr_in6::to_and_from ... ok
+test sys::socket::addr::tests::sockaddr_in::display ... ok
+test sys::socket::addr::tests::sockaddr_in::ip ... ok
+test sys::socket::addr::tests::sockaddr_in::size ... ok
+test sys::socket::addr::tests::sockaddr_storage::from_sockaddr_un_named ... ok
+test sys::socket::addr::tests::types::test_ipv4addr_to_libc ... ok
+test sys::socket::addr::tests::types::test_ipv6addr_to_libc ... ok
+test sys::socket::addr::tests::unixaddr::size ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+@@RC=0
+@@END nix
+@@SUMMARY nix test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s skipped=0
+@@BEGIN test attempt=0
+
+running 182 tests
+test sys::test_mman::test_mmap_anonymous ... ok
+test sys::test_pthread::test_pthread_kill_none ... ok
+test sys::test_pthread::test_pthread_self ... ok
+test sys::test_resource::test_resource_limits_nofile ... ok
+test sys::test_resource::test_self_cpu_time ... ok
+test sys::test_select::fdset_clear ... ok
+test sys::test_select::fdset_fds ... ok
+test sys::test_select::fdset_highest ... ok
+test sys::test_select::fdset_insert ... ok
+test sys::test_select::fdset_remove ... ok
+test sys::test_select::test_fdset_too_large_fd::contains - should panic ... ok
+test sys::test_select::test_fdset_too_large_fd::insert - should panic ... ok
+test sys::test_select::test_fdset_too_large_fd::remove - should panic ... ok
+test sys::test_select::test_pselect ... ok
+test sys::test_select::test_pselect_nfds2 ... ok
+test sys::test_select::test_select ... ok
+test sys::test_select::test_select_nfds ... ok
+test sys::test_select::test_select_nfds2 ... ok
+test sys::test_signal::test_clear ... ok
+test sys::test_signal::test_contains ... ok
+test sys::test_signal::test_eq_all ... ok
+test sys::test_signal::test_eq_empty ... ok
+test sys::test_signal::test_extend ... ok
+test sys::test_signal::test_from_and_into_iterator ... ok
+test sys::test_signal::test_from_sigset_t_unchecked ... ok
+test sys::test_signal::test_from_str_invalid_value ... ok
+test sys::test_signal::test_from_str_round_trips ... ok
+test sys::test_signal::test_hash_all ... ok
+test sys::test_signal::test_hash_empty ... ok
+test sys::test_signal::test_kill_none ... ok
+test sys::test_signal::test_killpg_none ... ok
+test sys::test_signal::test_old_sigaction_flags ... ok
+test sys::test_signal::test_sigaction ... ok
+test sys::test_signal::test_signal ... ok
+test sys::test_signal::test_signal_sigaction ... ok
+test sys::test_signal::test_sigprocmask ... ok
+test sys::test_signal::test_sigprocmask_noop ... ok
+test sys::test_signal::test_sigwait ... ok
+test sys::test_signal::test_thread_signal_block ... ok
+test sys::test_signal::test_thread_signal_set_mask ... ok
+test sys::test_signal::test_thread_signal_swap ... ok
+test sys::test_signal::test_thread_signal_unblock ... ok
+test sys::test_socket::can_open_routing_socket ... ok
+test sys::test_socket::can_use_cmsg_space ... ok
+test sys::test_socket::recvfrom::stream ... ok
+test sys::test_socket::recvfrom::udp ... ok
+test sys::test_socket::recvfrom::udp_inet6 ... ok
+test sys::test_socket::test_addr_equality_path ... ok
+test sys::test_socket::test_getsockname ... ok
+test sys::test_socket::test_listen_maxbacklog ... ok
+test sys::test_socket::test_listen_wrongbacklog ... ok
+test sys::test_socket::test_named_unixdomain ... ok
+test sys::test_socket::test_path_to_sock_addr ... ok
+test sys::test_socket::test_recvmsg_ebadf ... ok
+test sys::test_socket::test_recvmsg_sockaddr_un ... ok
+test sys::test_socket::test_scm_rights ... ok
+test sys::test_socket::test_scm_rights_single_cmsg_multiple_fds ... ok
+test sys::test_socket::test_sendmsg_empty_cmsgs ... ok
+test sys::test_socket::test_socketpair ... ok
+test sys::test_socket::test_std_conversions ... ok
+test sys::test_sockopt::is_socket_type_dgram ... ok
+test sys::test_sockopt::is_socket_type_unix ... ok
+test sys::test_sockopt::sockopt_impl::test_linger ... ok
+test sys::test_sockopt::sockopt_impl::test_so_tcp_keepalive ... ok
+test sys::test_sockopt::test_ipv6_multicast_hops ... ok
+test sys::test_sockopt::test_so_buf ... ok
+test sys::test_sockopt::test_so_tcp_keepalive ... ok
+test sys::test_sockopt::test_so_tcp_maxseg ... ok
+test sys::test_sockopt::test_so_type ... ok
+test sys::test_stat::test_fchmod ... ok
+test sys::test_stat::test_fchmodat ... ok
+test sys::test_stat::test_fstatat ... ok
+test sys::test_stat::test_futimens ... ok
+test sys::test_stat::test_futimens_unchanged ... ok
+test sys::test_stat::test_mkdirat_fail ... ok
+test sys::test_stat::test_mkdirat_success_mode ... ok
+test sys::test_stat::test_mkdirat_success_path ... ok
+test sys::test_stat::test_mknod ... ok
+test sys::test_stat::test_mknodat ... ok
+test sys::test_stat::test_stat_and_fstat ... ok
+test sys::test_stat::test_stat_fstat_lstat ... ok
+test sys::test_stat::test_utimensat ... ok
+test sys::test_stat::test_utimensat_unchanged ... ok
+test sys::test_stat::test_utimes ... ok
+test sys::test_statvfs::fstatvfs_call ... ok
+test sys::test_statvfs::statvfs_call ... ok
+test sys::test_termios::test_baudrate_try_from ... ok
+test sys::test_termios::test_local_flags ... ok
+test sys::test_termios::test_output_flags ... ok
+test sys::test_termios::test_tcgetattr_enotty ... ok
+test sys::test_termios::test_tcgetattr_pty ... ok
+test sys::test_time::test_timespec ... ok
+test sys::test_time::test_timespec_fmt ... ok
+test sys::test_time::test_timespec_from ... ok
+test sys::test_time::test_timespec_neg ... ok
+test sys::test_time::test_timespec_ord ... ok
+test sys::test_time::test_timeval ... ok
+test sys::test_time::test_timeval_fmt ... ok
+test sys::test_time::test_timeval_neg ... ok
+test sys::test_time::test_timeval_ord ... ok
+test sys::test_uio::test_pread ... ok
+test sys::test_uio::test_pwrite ... ok
+test sys::test_uio::test_readv ... ok
+test sys::test_uio::test_writev ... ok
+test sys::test_wait::test_wait_exit ... ok
+test sys::test_wait::test_wait_signal ... ok
+test sys::test_wait::test_waitstatus_from_raw ... ok
+test sys::test_wait::test_waitstatus_pid ... ok
+test test_dir::read ... ok
+test test_dir::rewind ... ok
+test test_errno::errno_set_and_clear ... ok
+test test_errno::errno_set_and_read ... ok
+test test_fcntl::test_flock::downgrade ... ok
+test test_fcntl::test_flock::lock_and_drop ... ok
+test test_fcntl::test_flock::unlock ... ok
+test test_fcntl::test_flock::upgrade ... ok
+test test_fcntl::test_openat ... ok
+test test_fcntl::test_readlink ... ok
+test test_fcntl::test_renameat ... ok
+test test_net::test_if_indextoname ... ok
+test test_net::test_if_nametoindex ... ok
+test test_poll::test_poll ... ok
+test test_poll::test_pollfd_events ... ok
+test test_pty::test_forkpty ... ok
+test test_pty::test_open_ptty_pair ... ok
+test test_pty::test_openpty ... ok
+test test_pty::test_openpty_with_termios ... ok
+test test_pty::test_read_ptty_pair ... ok
+test test_pty::test_write_ptty_pair ... ok
+test test_syslog::test_openlog_with_ident ... ok
+test test_syslog::test_syslog_hello_world ... ok
+test test_time::test_clock_getres ... ok
+test test_time::test_clock_gettime ... ok
+test test_time::test_clock_id_now ... ok
+test test_time::test_clock_id_res ... ok
+test test_unistd::test_access_file_exists ... ok
+test test_unistd::test_access_not_existing ... ok
+test test_unistd::test_alarm ... ok
+test test_unistd::test_canceling_alarm ... ok
+test test_unistd::test_chown ... ok
+test test_unistd::test_faccessat_file_exists ... ok
+test test_unistd::test_faccessat_none_file_exists ... ok
+test test_unistd::test_faccessat_none_not_existing ... ok
+test test_unistd::test_faccessat_not_existing ... ok
+test test_unistd::test_fchdir ... ok
+test test_unistd::test_fchown ... ok
+test test_unistd::test_fchownat ... ok
+test test_unistd::test_fork_and_waitpid ... ok
+test test_unistd::test_fpathconf_limited ... ok
+test test_unistd::test_ftruncate ... ok
+test test_unistd::test_getcwd ... ok
+test test_unistd::test_getpid ... ok
+test test_unistd::test_getsid ... ok
+test test_unistd::test_initgroups ... ok
+test test_unistd::test_linkat_file ... ok
+test test_unistd::test_linkat_follow_symlink ... ok
+test test_unistd::test_linkat_newdirfd_none ... ok
+test test_unistd::test_linkat_no_follow_symlink ... ok
+test test_unistd::test_linkat_olddirfd_none ... ok
+test test_unistd::test_linkat_pathtypes ... ok
+test test_unistd::test_lseek ... ok
+test test_unistd::test_mkfifo ... ok
+test test_unistd::test_mkfifo_directory ... ok
+test test_unistd::test_mkfifoat ... ok
+test test_unistd::test_mkfifoat_directory ... ok
+test test_unistd::test_mkfifoat_directory_none ... ok
+test test_unistd::test_mkfifoat_none ... ok
+test test_unistd::test_mkstemp ... ok
+test test_unistd::test_mkstemp_directory ... ok
+test test_unistd::test_pathconf_limited ... ok
+test test_unistd::test_pipe ... ok
+test test_unistd::test_setgroups ... ok
+test test_unistd::test_symlinkat ... ok
+test test_unistd::test_sysconf_limited ... ok
+test test_unistd::test_truncate ... ok
+test test_unistd::test_ttyname ... ok
+test test_unistd::test_ttyname_not_pty ... ok
+test test_unistd::test_unlinkat_dir_noremovedir ... ok
+test test_unistd::test_unlinkat_dir_removedir ... ok
+test test_unistd::test_unlinkat_file ... ok
+test test_unistd::test_user_into_passwd ... ok
+test test_unistd::test_wait ... ok
+
+test result: ok. 182 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.26s
+
+
+@@RC=0
+@@END test
+@@SUMMARY test test result: ok. 182 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.26s skipped=0
+@@BEGIN test_aio_drop attempt=0
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+@@RC=0
+@@END test_aio_drop
+@@SUMMARY test_aio_drop test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s skipped=0
+@@BEGIN test_clearenv attempt=0
+
+running 1 test
+test clearenv ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+@@RC=0
+@@END test_clearenv
+@@SUMMARY test_clearenv test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s skipped=0
+@@BEGIN test_prctl attempt=0
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+@@RC=0
+@@END test_prctl
+@@SUMMARY test_prctl test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s skipped=0
+@@VM_STOPPED

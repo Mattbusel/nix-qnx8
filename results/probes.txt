@@ -1,0 +1,46 @@
+# tools/probes on the QNX 8.0 x86_64 VM (QEMU/KVM), Dec 12 2026. Built with:
+#   qcc -Vgcc_ntox86_64 -o probe_fs tools/probes/probe_fs.c
+#   qcc -Vgcc_ntox86_64 -o probe_poll_socket tools/probes/probe_poll_socket.c -lsocket
+QNX noname 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64
+## ./probe_fs /tmp /data
+== /tmp (statvfs rc=0 fstype=qnx6)
+  mkdir                                        rc=0 
+  open(dir, O_RDONLY)                          rc=3 
+  fstat                                        rc=0 
+  S_ISDIR(fstat)=1
+  fchdir(fd)                                   rc=-1 Not a directory
+  openat(fd,f,O_CREAT)                         rc=-1 Not a directory
+  mkdirat(fd,sub)                              rc=-1 Not a directory
+  faccessat(fd,nope)                           rc=-1 Not a directory
+  unlinkat(fd,f,0)                             rc=-1 Not a directory
+  unlinkat(fd,sub,0) [want EISDIR/EPERM]       rc=-1 Not a directory
+  unlinkat(fd,sub,AT_REMOVEDIR)                rc=-1 Not a directory
+  open(dir, O_RDONLY|O_DIRECTORY)              rc=4 
+  fchdir(fd2)                                  rc=0 
+  openat(fd2,g,O_CREAT)                        rc=5 
+  rmdir                                        rc=0 
+== /data (statvfs rc=0 fstype=qnx6)
+  mkdir                                        rc=0 
+  open(dir, O_RDONLY)                          rc=3 
+  fstat                                        rc=0 
+  S_ISDIR(fstat)=1
+  fchdir(fd)                                   rc=-1 Not a directory
+  openat(fd,f,O_CREAT)                         rc=-1 Not a directory
+  mkdirat(fd,sub)                              rc=-1 Not a directory
+  faccessat(fd,nope)                           rc=-1 Not a directory
+  unlinkat(fd,f,0)                             rc=-1 Not a directory
+  unlinkat(fd,sub,0) [want EISDIR/EPERM]       rc=-1 Not a directory
+  unlinkat(fd,sub,AT_REMOVEDIR)                rc=-1 Not a directory
+  open(dir, O_RDONLY|O_DIRECTORY)              rc=4 
+  fchdir(fd2)                                  rc=0 
+  openat(fd2,g,O_CREAT)                        rc=5 
+  rmdir                                        rc=0 
+pathconf(/,PATH_MAX)=-1 Invalid argument
+pathconf(/tmp,PATH_MAX)=1024 
+alarm(60)=0 then alarm(0)=59
+getpwnam(nobody)=NULL
+## ./probe_poll_socket
+poll=1 revents=0x1 POLLIN=0x5 POLLRDNORM=0x1 POLLRDBAND=0x4 (revents&POLLIN)=1 all-bits=0
+readlink(/tmp)=/data/var/tmp (13)
+bind=0
+getsockname=0 len=106 sun_len=0 path=/data/var/tmp/p2/sock
